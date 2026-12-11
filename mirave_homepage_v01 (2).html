@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIRAVÉ — Your Story. Your World.</title>
+<style>
+:root{--bg:#17151d;--panel:#211d28;--wine:#702d49;--rose:#d9a8bc;--ivory:#f5f0eb;--muted:#b9aeb8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ivory);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(20px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #39313d;position:sticky;top:0;background:#17151df2}
+.logo{font: bold 28px Georgia,serif;letter-spacing:5px;color:var(--rose)}nav a{color:var(--ivory);text-decoration:none;margin-left:20px;font-size:14px}
+main{max-width:1100px;margin:auto;padding:32px 20px}.hero{padding:55px 35px;border-radius:24px;background:linear-gradient(120deg,#492337,#211d28 65%);border:1px solid #6b4055}
+.eyebrow{color:var(--rose);letter-spacing:3px;font-size:12px}.hero h1{font:clamp(36px,7vw,64px)/1.05 Georgia,serif;margin:12px 0}.hero p{color:#e0d4dc;max-width:520px}.btn{display:inline-block;background:var(--rose);color:#21151c;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;margin-top:12px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.tools input,.tools select{background:var(--panel);border:1px solid #514552;color:white;border-radius:12px;padding:12px 14px;min-width:180px}
+h2{font:28px Georgia,serif;margin:34px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #39313d;border-radius:17px;overflow:hidden}.cover{height:220px;display:grid;place-items:center;font:34px Georgia,serif;color:#f5e7ed;background:linear-gradient(145deg,#91516e,#302638)}.card:nth-child(2) .cover{background:linear-gradient(145deg,#5b6684,#25243a)}.card:nth-child(3) .cover{background:linear-gradient(145deg,#9b765e,#34252b)}.card:nth-child(4) .cover{background:linear-gradient(145deg,#67507f,#241f35)}
+.info{padding:14px}.info p{color:var(--muted);font-size:13px;margin:5px 0}.tag{color:var(--rose);font-size:12px}.coins{color:#f3cf82;font-weight:700}
+footer{border-top:1px solid #39313d;padding:25px;text-align:center;color:var(--muted);margin-top:45px;font-size:13px}
+@media(max-width:600px){nav a{margin-left:10px;font-size:12px}.hero{padding:38px 22px}.cover{height:190px}}
+</style>
+</head>
+<body>
+<header><div class="logo">MIRAVÉ</div><nav><a href="#catalog">Komikslar</a><a href="#authors">Mualliflar</a><a href="#wallet">Tangalar</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR STORY. YOUR WORLD.</div><h1>Har bir hikoyada<br>yangi bir olam.</h1><p>Sevimli webtoon va komikslaringni kashf et. O‘z hikoyangni yarat va MIRAVÉ hamjamiyatiga qo‘shil.</p><a class="btn" href="#catalog">Komikslarni ko‘rish</a></section>
+<div class="tools"><input id="search" placeholder="Komiks qidirish..." aria-label="Qidirish"><select id="genre"><option value="">Barcha janrlar</option><option>Romantika</option><option>Drama</option><option>Fantastika</option><option>Maktab</option></select></div>
+<section id="catalog"><h2>Ommabop komikslar</h2><div class="grid" id="cards">
+<article class="card" data-title="Yashirin shartnoma" data-genre="Romantika"><div class="cover">01</div><div class="info"><b>Yashirin shartnoma</b><p>Romantika · Drama</p><span class="tag">1-bob bepul</span></div></article>
+<article class="card" data-title="So‘nggi merosxo‘r" data-genre="Fantastika"><div class="cover">02</div><div class="info"><b>So‘nggi merosxo‘r</b><p>Fantastika · Drama</p><span class="tag">1-bob bepul</span></div></article>
+<article class="card" data-title="Maktab siri" data-genre="Maktab"><div class="cover">03</div><div class="info"><b>Maktab siri</b><p>Maktab · Drama</p><span class="tag">1-bob bepul</span></div></article>
+<article class="card" data-title="Qalbdagi iz" data-genre="Romantika"><div class="cover">04</div><div class="info"><b>Qalbdagi iz</b><p>Romantika</p><span class="tag">1-bob bepul</span></div></article>
+</div></section>
+<section id="wallet"><h2>Tanga tizimi</h2><p>Har bir komiksning narxi <span class="coins">5 tanga</span>. Komiks ichidagi har bir bob <span class="coins">1 tanga</span>. Muallif belgilagan bepul boblar ham bo‘lishi mumkin.</p></section>
+<section id="authors"><h2>O‘z komiksingni joyla</h2><p>MIRAVÉ’da ijodkorlar uchun ham joy bor. Tez orada mualliflar kabineti orqali komiks va boblarni yuklash imkoniyati qo‘shiladi.</p></section>
+</main><footer>© MIRAVÉ · Your Story. Your World.</footer>
+<script>
+const search=document.getElementById('search'),genre=document.getElementById('genre');
+function filter(){document.querySelectorAll('.card').forEach(c=>{const ok1=c.dataset.title.toLowerCase().includes(search.value.toLowerCase());const ok2=!genre.value||c.dataset.genre===genre.value;c.style.display=ok1&&ok2?'':'none'})}
+search.addEventListener('input',filter);genre.addEventListener('change',filter);
+</script>
+</body></html>
